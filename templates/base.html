@@ -1,0 +1,111 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Woodsign · Wood by Design{% endblock %}</title>
+<meta name="description" content="{% block desc %}Handcrafted sofas in treated mahogany, made to order in leather, art leather or fabric.{% endblock %}">
+<link rel="stylesheet" href="{% static 'css/ui.css' %}?v=3">
+<link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+<style>
+#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#f6f5f2;pointer-events:none;animation:splash 2.8s ease-in-out forwards}
+#splash img{width:min(55vw,260px);height:auto;animation:logo 2.8s ease-in-out forwards}
+@keyframes splash{0%{opacity:1}75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes logo{0%{opacity:0;transform:scale(.94)}30%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0}}
+html.seen #splash{display:none}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+.nav-link{position:relative;padding:4px 0}
+.nav-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:#56633f;transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
+.nav-link:hover::after,.nav-link:focus-visible::after,.nav-link.is-here::after{transform:scaleX(1);transform-origin:left}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}.pop:not(.hidden){animation:pop .18s ease-out}
+.photo{position:relative;container-type:inline-size}
+[data-tilt] .photo,.photo[data-tilt-self]{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform}
+[data-tilt] .photo.is-tilting{transition:transform .1s linear;box-shadow:0 28px 44px -20px rgba(20,12,8,.55)}
+.photo .name-tag{transform:translate(var(--tx,0),var(--ty,0))}
+.spot-stage{display:grid}
+.spot-slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease,visibility 0s .7s}
+.spot-slide.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform .7s ease,visibility 0s}
+.spot-dot{display:flex;height:28px;width:48px;align-items:center}
+.spot-dot span{position:relative;display:block;height:2px;width:100%;overflow:hidden;background:rgba(246,245,242,.3)}
+.spot-dot span::after{content:"";position:absolute;inset:0;background:#a98a55;transform:scaleX(0);transform-origin:left}
+.spot-dot.is-on span::after{transform:scaleX(1);transition:transform 5.5s linear}
+@media (prefers-reduced-motion:reduce){.spot-slide{transition:none}.spot-dot.is-on span::after{transition:none}[data-tilt] .photo{transform:none!important}}
+.faq summary{list-style:none;cursor:pointer}.faq summary::-webkit-details-marker{display:none}
+.faq .plus{transition:transform .3s}.faq[open] .plus{transform:rotate(45deg)}
+.name-tag{position:absolute;top:4.5cqw;right:3.5cqw;font:700 clamp(13px,4.6cqw,60px)/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45),0 2px 18px rgba(0,0,0,.35);pointer-events:none}
+.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.js [data-reveal].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}}
+a:focus-visible,button:focus-visible{outline:2px solid #a98a55;outline-offset:3px}
+.thumb{opacity:.6;outline:2px solid transparent;outline-offset:2px;transition:opacity .2s,outline-color .2s}.thumb:hover,.thumb.is-on{opacity:1}.thumb.is-on{outline-color:#2b1d15}
+a[class~="rounded-full"],button:not(.no-fx){transition:transform .18s ease,box-shadow .18s ease,background-color .2s,color .2s,border-color .2s}
+@media (hover:hover){a[class~="rounded-full"]:hover,button:not(.no-fx):hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(43,29,21,.5)}}
+a[class~="rounded-full"]:active,button:not(.no-fx):active{transform:translateY(0) scale(.94);box-shadow:none}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.hero-slide{position:absolute;inset:0;z-index:0;clip-path:inset(0 0 0 100%);transition:clip-path .7s cubic-bezier(.77,0,.18,1)}
+.hero-slide.is-active{clip-path:inset(0);z-index:2}.hero-slide.is-prev{clip-path:inset(0);z-index:1}
+.hero-slide img{transform:scale(1.14)}
+.hero-slide.is-active img,.hero-slide.is-prev img{animation:settle 5s cubic-bezier(.2,.6,.2,1) both}
+.hero-slide.is-prev img{animation-play-state:paused}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+.rise{opacity:0;transform:translateY(24px);animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.seg{width:34px;padding:9px 0}.seg b{display:block;position:relative;height:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.seg i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.seg.on i{animation:fill 5.5s linear forwards}@keyframes fill{to{transform:scaleX(1)}}
+#hero:hover .seg.on i{animation-play-state:paused}
+@media (min-width:640px){.seg{width:46px}}
+.cap-in{display:inline-block;animation:capin .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes capin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-slide{transition:none}.hero-slide img{animation:none!important;transform:none}.rise{opacity:1;transform:none;animation:none}.cap-in{animation:none}}
+.fld.has-error input,.fld.has-error select,.fld.has-error textarea{border-color:#b91c1c}
+.err:empty{display:none}
+form.enq:has(input[name=customer_type][value=shop]:checked) #biz-wrap,form.enq:has(input[name=customer_type][value=business]:checked) #biz-wrap{display:block!important}
+form.enq:has(input[name=customer_type][value=retail]:checked) #biz-wrap{display:none!important}
+</style>
+<script>try{if(sessionStorage.getItem('ws_seen')){document.documentElement.classList.add('seen')}else{sessionStorage.setItem('ws_seen','1')}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{walnut:'#2b1d15',olive:'#56633f',brass:'#a98a55',stone:{50:'#f6f5f2',100:'#eceae4',200:'#ddd9d0',300:'#c9c4b8'}},fontFamily:{display:['"Cormorant Garamond"','Georgia','serif'],sans:['"Hanken Grotesk"','system-ui','sans-serif']}}}}</script>
+</head>
+<body class="bg-stone-50 font-sans text-walnut antialiased">
+<div id="splash" aria-hidden="true"><img src="{% static 'img/logo.png' %}" alt=""></div>
+<header class="sticky top-0 z-30 border-b border-stone-200 bg-stone-50/90 backdrop-blur">
+ {% with u=request.resolver_match.url_name %}
+ <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+  <a href="{% url 'home' %}" class="flex items-center gap-3" aria-label="Woodsign home"><img src="{% static 'img/logo-mark.png' %}" alt="" class="h-10 w-auto"><img src="{% static 'img/logo-wordmark.png' %}" alt="Woodsign" class="h-5 w-auto sm:h-6"></a>
+  <nav class="hidden items-center gap-8 text-[15px] md:flex" aria-label="Main">
+   <a href="{% url 'sofa_list' %}" class="nav-link hover:text-olive {% if u == 'sofa_list' or u == 'sofa_detail' %}is-here{% endif %}">Sofas</a>
+   <a href="{% url 'materials' %}" class="nav-link hover:text-olive {% if u == 'materials' %}is-here{% endif %}">Materials</a>
+   {% if site.instagram or whatsapp_url or site.email or site.facebook or site.youtube %}<div class="relative" id="connect"><button type="button" id="connect-btn" class="nav-link flex items-center gap-1 hover:text-olive" aria-expanded="false" aria-controls="connect-panel">Connect<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="connect-panel" class="pop absolute right-0 top-full z-40 mt-3 hidden w-72 rounded-xl border border-stone-200 bg-stone-50 p-2 shadow-xl">{% include "site/_social.html" %}</div></div>{% endif %}
+   {% if site.phone %}<a href="tel:{{ site.phone_href }}" class="text-walnut/70 hover:text-walnut">{{ site.phone }}</a>{% endif %}
+   <a href="{% url 'contact' %}" class="rounded-full bg-walnut px-5 py-2 text-stone-50 hover:bg-olive">Enquire</a>
+  </nav>
+  <button id="menu-btn" class="md:hidden rounded p-2 focus:outline-none focus:ring-2 focus:ring-olive" aria-label="Menu" aria-expanded="false">
+   <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+ <nav id="menu" class="hidden border-t border-stone-200 px-4 pb-4 pt-2 md:hidden" aria-label="Mobile">
+  <a class="block py-3 font-display text-3xl" href="{% url 'sofa_list' %}">Sofas</a><a class="block py-3 font-display text-3xl" href="{% url 'materials' %}">Materials</a><a class="block py-3 font-display text-3xl" href="{% url 'contact' %}">Enquire</a>
+  {% if site.instagram or whatsapp_url or site.email or site.facebook or site.youtube %}<div class="mt-2 border-t border-stone-200 pt-3"><p class="px-3 pb-1 text-xs text-walnut/60">Connect with us</p>{% include "site/_social.html" %}</div>{% endif %}
+  {% if site.phone %}<a class="mt-2 block border-t border-stone-200 pt-4 text-sm text-walnut/70" href="tel:{{ site.phone_href }}">Call {{ site.phone }}</a>{% endif %}
+ </nav>
+ {% endwith %}
+</header>
+{% if messages %}<div class="mx-auto max-w-6xl px-4 pt-4">{% for m in messages %}<p class="rounded-lg bg-olive/10 px-4 py-3 text-sm text-olive">{{ m }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+<footer class="{% block footer_gap %}mt-24{% endblock %} bg-walnut text-stone-200">
+ <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="lg:col-span-2"><p class="font-display text-4xl tracking-[.18em] text-stone-50">WOODSIGN</p><p class="mt-3 max-w-sm text-stone-300">Wood by design. Treated mahogany sofas, made to order in leather, art leather or fabric.</p></div>
+  <div class="text-sm leading-8"><p class="font-medium text-stone-50">Explore</p><a class="block hover:text-brass" href="{% url 'sofa_list' %}">All sofas</a><a class="block hover:text-brass" href="{% url 'materials' %}">Materials</a><a class="block hover:text-brass" href="{% url 'contact' %}">Send an enquiry</a></div>
+  <div class="text-sm leading-7"><p class="mb-1 font-medium text-stone-50">Contact</p>{% if site.phone %}<p><a href="tel:{{ site.phone_href }}" class="hover:text-brass">{{ site.phone }}</a></p>{% endif %}{% if site.email %}<p>{{ site.email }}</p>{% endif %}{% for line in site.address_lines %}<p>{{ line }}</p>{% endfor %}{% if site.map_url %}<p><a href="{{ site.map_url }}" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-brass">Get directions</a></p>{% endif %}</div>
+ </div>
+ <div class="border-t border-stone-50/10"><div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-stone-300">
+  <p>&copy; {% now "Y" %} Woodsign. All rights reserved.</p>
+  <div class="flex flex-wrap gap-5">{% if whatsapp_url %}<a href="{{ whatsapp_url }}" class="hover:text-brass">WhatsApp</a>{% endif %}{% if site.instagram %}<a href="{{ site.instagram }}" class="hover:text-brass">Instagram</a>{% endif %}{% if site.facebook %}<a href="{{ site.facebook }}" class="hover:text-brass">Facebook</a>{% endif %}{% if site.youtube %}<a href="{{ site.youtube }}" class="hover:text-brass">YouTube</a>{% endif %}</div>
+ </div></div>
+</footer>
+{% if whatsapp_url %}<a href="{{ whatsapp_url }}" class="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-olive p-3.5 text-white shadow-lg sm:px-5 sm:py-3" aria-label="Chat on WhatsApp"><svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg><span class="hidden text-sm font-semibold sm:inline">WhatsApp us</span></a>{% endif %}
+<script src="{% static 'js/ui.js' %}?v=3"></script>
+<script src="{% static 'js/site.js' %}?v=7"></script>
+</body></html>

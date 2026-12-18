@@ -1,0 +1,8 @@
+<div class="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+ <p class="text-sm text-walnut/70">Showing {{ page.start_index }}–{{ page.end_index }} of {{ total }}</p>
+ {% if page.paginator.num_pages > 1 %}<nav class="flex flex-wrap items-center gap-1 text-sm" aria-label="Pages">
+  {% if page.has_previous %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.previous_page_number }}" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 hover:bg-stone-100">Previous</a>{% endif %}
+  {% for n in page_range %}{% if n == page.paginator.ELLIPSIS %}<span class="px-2">…</span>{% elif n == page.number %}<span class="rounded-lg bg-walnut px-3 py-1.5 text-white">{{ n }}</span>{% else %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ n }}" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 hover:bg-stone-100">{{ n }}</a>{% endif %}{% endfor %}
+  {% if page.has_next %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.next_page_number }}" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 hover:bg-stone-100">Next</a>{% endif %}
+ </nav>{% endif %}
+</div>

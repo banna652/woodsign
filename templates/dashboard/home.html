@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}{% block content %}
+<h1 class="text-2xl font-semibold">Overview</h1>
+<div class="mt-6 grid gap-4 sm:grid-cols-3">
+ <a href="{% url 'd_sofas' %}" class="rounded-lg border border-stone-300 bg-white p-5"><p class="text-3xl font-semibold">{{ n_sofas }}</p><p class="text-sm">Sofas</p></a>
+ <a href="{% url 'd_materials' %}" class="rounded-lg border border-stone-300 bg-white p-5"><p class="text-3xl font-semibold">{{ n_materials }}</p><p class="text-sm">Materials</p></a>
+ <a href="{% url 'd_enquiries' %}" class="rounded-lg border border-stone-300 bg-white p-5"><p class="text-3xl font-semibold">{{ n_new }}</p><p class="text-sm">New enquiries</p></a>
+</div>
+<div class="mt-8 flex flex-wrap gap-3"><a href="{% url 'd_sofa_new' %}" class="rounded-lg bg-walnut px-4 py-2 text-sm text-white">Add sofa</a><a href="{% url 'd_material_new' %}" class="rounded-lg bg-olive px-4 py-2 text-sm text-white">Add material</a></div>
+<h2 class="mt-10 text-lg font-semibold">Latest enquiries</h2>
+<ul class="mt-3 divide-y divide-stone-200 rounded-lg border border-stone-300 bg-white text-sm">{% for e in latest %}<li><a href="{% url 'd_enquiry' e.pk %}" class="flex justify-between gap-4 px-4 py-3 hover:bg-stone-50"><span>{{ e.name }}{% if e.business_name %} · {{ e.business_name }}{% endif %} · {{ e.phone }}</span><span class="text-walnut/60">{{ e.sofa|default:"General" }}</span></a></li>{% empty %}<li class="px-4 py-3">No enquiries yet.</li>{% endfor %}</ul>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Page not found · Woodsign{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 pt-16 text-center sm:pt-24">
+ <p aria-hidden="true" class="font-display text-[8rem] font-semibold leading-none sm:text-[13rem]" style="background:repeating-linear-gradient(to bottom,#2b1d15 0 7px,transparent 7px 10px);-webkit-background-clip:text;background-clip:text;color:transparent">404</p>
+ <h1 class="mt-4 font-display text-4xl font-semibold sm:text-5xl">Page not found</h1>
+ <p class="mx-auto mt-4 max-w-md leading-7 text-walnut/80">The page you are looking for does not exist or may have moved. Let us take you back to the sofas.</p>
+ <div class="mt-8 flex flex-wrap justify-center gap-3">
+  <a href="{% url 'home' %}" class="rounded-full bg-walnut px-7 py-3 font-medium text-stone-50 hover:bg-olive">Go to home</a>
+  <a href="{% url 'sofa_list' %}" class="rounded-full border border-walnut px-7 py-3 font-medium hover:bg-walnut hover:text-stone-50">View all sofas</a>
+ </div>
+</section>
+{% if sofas %}
+<section class="mx-auto max-w-6xl px-4 pt-20">
+ <h2 class="font-display text-3xl font-semibold sm:text-4xl">Or take a look at</h2>
+ <div class="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{% for s in sofas %}{% include "site/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

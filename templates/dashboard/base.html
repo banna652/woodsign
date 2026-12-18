@@ -1,0 +1,39 @@
+{% load static %}<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %} · Woodsign admin</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{walnut:'#2b1d15',olive:'#56633f',stone:{50:'#f6f5f2',100:'#eceae4',200:'#ddd9d0',300:'#c9c4b8'}}}}}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+<link rel="stylesheet" href="{% static 'css/ui.css' %}?v=3">
+<style>
+.st-new{border-color:#fcd34d;background:#fef3c7;color:#78350f}.st-contacted{border-color:#7dd3fc;background:#e0f2fe;color:#0c4a6e}
+.st-quoted{border-color:#c4b5fd;background:#ede9fe;color:#4c1d95}.st-closed{border-color:#d6d3d1;background:#f5f5f4;color:#44403c}
+.is-new.is-new{background:#fffbeb}
+.cropper-point,.cropper-line{display:none!important}.cropper-view-box{outline:2px solid #fff;outline-color:rgba(255,255,255,.9)}
+</style>
+</head><body class="min-h-screen bg-stone-50 text-walnut">
+<div class="md:flex">
+ <aside class="sticky top-0 z-30 bg-walnut text-stone-200 md:h-screen md:w-56 md:shrink-0 md:self-start md:overflow-y-auto">
+  <div class="flex items-center justify-between px-4 py-4"><a href="{% url 'd_home' %}" class="font-semibold tracking-widest">WOODSIGN ADMIN</a>
+   <button id="dm" class="rounded border border-stone-500 px-2 py-1 text-xs md:hidden">Menu</button></div>
+  <nav id="dnav" class="hidden flex-col px-2 pb-4 text-sm md:flex">
+   <a class="rounded px-3 py-2 hover:bg-white/10" href="{% url 'd_home' %}">Overview</a>
+   <a class="rounded px-3 py-2 hover:bg-white/10" href="{% url 'd_sofas' %}">Sofas</a>
+   <a class="rounded px-3 py-2 hover:bg-white/10" href="{% url 'd_materials' %}">Materials</a>
+   <a class="rounded px-3 py-2 hover:bg-white/10" href="{% url 'd_banners' %}">Home banners</a>
+   <a class="rounded px-3 py-2 hover:bg-white/10" href="{% url 'd_enquiries' %}">Enquiries</a>
+   <a class="rounded px-3 py-2 hover:bg-white/10" href="{% url 'd_settings' %}">Contact &amp; social</a>
+   <a class="rounded px-3 py-2 hover:bg-white/10" href="{% url 'home' %}" target="_blank">View website</a>
+   <form method="post" action="{% url 'logout' %}" data-no-spinner>{% csrf_token %}<button class="w-full rounded px-3 py-2 text-left hover:bg-white/10">Log out</button></form>
+  </nav>
+ </aside>
+ <main class="min-w-0 flex-1 p-4 sm:p-8">
+  {% for m in messages %}<p class="mb-4 rounded-lg bg-olive/10 px-4 py-3 text-sm text-olive">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+ </main>
+</div>
+<script>document.getElementById('dm').onclick=function(){document.getElementById('dnav').classList.toggle('hidden')}</script>
+<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+<script src="{% static 'js/ui.js' %}?v=3"></script>
+<script src="{% static 'js/dashboard.js' %}?v=3"></script>
+<script src="{% static 'js/crop.js' %}?v=5"></script>
+</body></html>

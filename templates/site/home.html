@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block footer_gap %}mt-0{% endblock %}
+{% block content %}
+<section id="hero" class="relative isolate flex h-[calc(100svh-4.1rem)] max-h-[860px] min-h-[600px] items-center overflow-hidden bg-walnut">
+ {% for s in slides %}<div class="hero-slide {% if forloop.first %}is-active{% endif %}" ><img src="{{ s }}" alt="" class="h-full w-full object-cover"></div>{% endfor %}
+ <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-walnut/90 via-walnut/45 to-walnut/5"></div>
+ <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-walnut/70 via-transparent to-transparent"></div>
+ <div class="relative z-20 mx-auto w-full max-w-6xl px-4 pb-14">
+  <h1 class="rise max-w-2xl font-display text-5xl font-semibold leading-[1.02] text-stone-50 sm:text-7xl" style="animation-delay:.15s">Sofas made from wood, shaped by design.</h1>
+  <p class="rise mt-5 max-w-md text-lg text-stone-100" style="animation-delay:.4s">Treated mahogany frames with pocketed spring comfort. Pick any sofa, then choose leather, art leather or fabric.</p>
+  <div class="rise mt-8 flex flex-wrap gap-3" style="animation-delay:.65s"><a href="{% url 'sofa_list' %}" class="rounded-full bg-stone-50 px-7 py-3 font-medium text-walnut hover:bg-brass hover:text-white">View all sofas</a><a href="{% url 'contact' %}" class="rounded-full border border-stone-200 px-7 py-3 font-medium text-stone-50 hover:bg-stone-50/10">Send an enquiry</a></div>
+ </div>
+</section>
+
+<section class="border-b border-stone-300">
+ <div class="mx-auto grid max-w-6xl divide-y divide-stone-300 px-4 md:grid-cols-3 md:divide-x md:divide-y-0">
+  <div class="py-7 md:px-8 md:first:pl-0"><h2 class="font-display text-2xl font-semibold">Treated mahogany frame</h2><p class="mt-1 text-sm text-walnut/75">Every frame is built to last.</p></div>
+  <div class="py-7 md:px-8"><h2 class="font-display text-2xl font-semibold">Pocketed spring seating</h2><p class="mt-1 text-sm text-walnut/75">With a sandwich forming option.</p></div>
+  <div class="py-7 md:px-8 md:last:pr-0"><h2 class="font-display text-2xl font-semibold">Your choice of upholstery</h2><p class="mt-1 text-sm text-walnut/75">{% for m in materials %}{{ m.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. Any sofa, any material.</p></div>
+ </div>
+</section>
+
+{% if spotlights %}
+<section class="bg-walnut text-stone-100" id="spot" data-count="{{ spotlights|length }}">
+ <div class="mx-auto max-w-6xl px-4 py-16 sm:py-24 lg:py-28">
+  <div class="spot-stage">
+   {% for s in spotlights %}
+   <div class="spot-slide {% if forloop.first %}is-on{% endif %} grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+    <div data-tilt class="order-first lg:order-last lg:col-span-8"><a href="{{ s.get_absolute_url }}" class="photo block overflow-hidden"><img src="{{ s.image.url }}" alt="{{ s.name }} sofa" class="aspect-[2/1] w-full object-cover">{% if s.show_name %}<span class="name-tag" aria-hidden="true">{{ s.name }}</span>{% endif %}</a></div>
+    <div class="lg:col-span-4">
+     <h2 class="font-display text-5xl font-semibold leading-none text-stone-50 sm:text-6xl">{{ s.name }}</h2>
+     <p class="mt-3 font-display text-xl italic text-brass">{{ s.dimensions }}</p>
+     {% if s.description %}<p class="mt-5 max-w-sm leading-7 text-stone-300">{{ s.description|truncatewords:26 }}</p>{% endif %}
+     <a href="{{ s.get_absolute_url }}" class="mt-8 inline-block rounded-full bg-stone-50 px-7 py-3 font-medium text-walnut hover:bg-brass hover:text-white">{{ s.name }}</a>
+    </div>
+   </div>
+   {% endfor %}
+  </div>
+  {% if spotlights|length > 1 %}<div class="mt-10 flex items-center gap-2" aria-label="Featured sofas">{% for s in spotlights %}<button type="button" class="spot-dot {% if forloop.first %}is-on{% endif %}" data-i="{{ forloop.counter0 }}" aria-label="Show {{ s.name }}"><span></span></button>{% endfor %}</div>{% endif %}
+ </div>
+</section>
+{% endif %}
+
+{% if rest %}
+<section class="mx-auto max-w-6xl px-4 pt-20" data-reveal>
+ <div class="flex items-end justify-between gap-4"><h2 class="font-display text-4xl font-semibold sm:text-5xl">Our sofas</h2><a href="{% url 'sofa_list' %}" class="text-sm underline underline-offset-4">See all</a></div>
+ <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">{% for s in rest %}{% include "site/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if shapes %}
+<section class="mx-auto max-w-6xl px-4 pt-24 lg:pt-28" data-reveal>
+ <h2 class="font-display text-4xl font-semibold sm:text-5xl">Shop by shape</h2>
+ <div class="mt-10 grid gap-5 md:grid-cols-3">
+  {% for c in shapes %}<a href="{% url 'sofa_list' %}?c={{ c.key }}" class="group relative block aspect-[2/1] overflow-hidden bg-walnut">
+   <img src="{{ c.sofa.image.url }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+   <span class="absolute inset-0 bg-gradient-to-t from-walnut/85 via-walnut/10 to-transparent"></span>
+   <span class="absolute bottom-0 left-0 p-5 text-stone-50"><span class="block font-display text-2xl font-semibold lg:text-3xl">{{ c.label }}</span><span class="text-sm text-stone-200">{{ c.count }} sofa{{ c.count|pluralize }}</span></span>
+  </a>{% endfor %}
+ </div>
+</section>
+{% endif %}
+
+<section class="mx-auto max-w-6xl px-4 pt-24 lg:pt-28" data-reveal>
+ <h2 class="font-display text-4xl font-semibold sm:text-5xl">How it works</h2>
+ <ol class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+  <li class="border-t border-walnut pt-4"><span class="font-display text-4xl italic text-brass">01</span><h3 class="mt-2 font-display text-2xl font-semibold">Pick a sofa</h3><p class="mt-1 text-sm leading-6 text-walnut/75">Browse the collection and open any model for sizes and photos.</p></li>
+  <li class="border-t border-walnut pt-4"><span class="font-display text-4xl italic text-brass">02</span><h3 class="mt-2 font-display text-2xl font-semibold">Choose your material</h3><p class="mt-1 text-sm leading-6 text-walnut/75">Leather, art leather or fabric, for any sofa.</p></li>
+  <li class="border-t border-walnut pt-4"><span class="font-display text-4xl italic text-brass">03</span><h3 class="mt-2 font-display text-2xl font-semibold">Send an enquiry</h3><p class="mt-1 text-sm leading-6 text-walnut/75">Tell us what you need. Shops and dealers are welcome too.</p></li>
+  <li class="border-t border-walnut pt-4"><span class="font-display text-4xl italic text-brass">04</span><h3 class="mt-2 font-display text-2xl font-semibold">We call you</h3><p class="mt-1 text-sm leading-6 text-walnut/75">Our team will call with sizes, rates and delivery details.</p></li>
+ </ol>
+</section>
+
+{% if more %}
+<section class="mx-auto max-w-6xl px-4 pt-24 lg:pt-28" data-reveal>
+ <div class="flex items-end justify-between gap-4"><h2 class="font-display text-4xl font-semibold sm:text-5xl">More from the collection</h2><a href="{% url 'sofa_list' %}" class="text-sm underline underline-offset-4">See all {{ total }} sofas</a></div>
+ <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">{% for s in more %}{% include "site/_card.html" %}{% endfor %}</div>
+ <div class="mt-12 text-center"><a href="{% url 'sofa_list' %}" class="inline-block rounded-full bg-walnut px-8 py-3 font-medium text-stone-50 hover:bg-olive">View all sofas</a></div>
+</section>
+{% endif %}
+
+{% if materials %}
+<section class="mx-auto max-w-6xl px-4 pt-24 lg:pt-28" data-reveal>
+ <div class="flex items-end justify-between gap-4"><h2 class="font-display text-4xl font-semibold sm:text-5xl">Choose your upholstery</h2><a href="{% url 'materials' %}" class="text-sm underline underline-offset-4">All materials</a></div>
+ <div class="mt-10 grid gap-6 sm:grid-cols-3">
+  {% for m in materials|slice:":3" %}<a href="{% url 'materials' %}" class="block">{% if m.image %}<img src="{{ m.image.url }}" alt="{{ m.name }}" loading="lazy" class="aspect-[4/3] w-full object-cover">{% else %}<div class="aspect-[4/3] bg-stone-200"></div>{% endif %}<h3 class="mt-3 font-display text-2xl font-semibold">{{ m.name }}</h3></a>{% endfor %}
+ </div>
+</section>
+{% endif %}
+
+<section class="mx-auto max-w-6xl px-4 pt-24 lg:pt-28" data-reveal>
+ <div class="grid gap-10 lg:grid-cols-12">
+  <h2 class="font-display text-4xl font-semibold sm:text-5xl lg:col-span-4">Good to know</h2>
+  <div class="border-b border-stone-300 lg:col-span-8">
+   <details class="faq border-t border-stone-300 py-5"><summary class="flex items-center justify-between gap-4 font-display text-2xl font-semibold">Can I choose the material for any sofa?<span class="plus text-3xl font-light text-brass" aria-hidden="true">+</span></summary><p class="mt-3 max-w-xl leading-7 text-walnut/80">Yes. Every sofa can be made in leather, art leather or fabric. Pick your material on the sofa page and it is added to your enquiry.</p></details>
+   <details class="faq border-t border-stone-300 py-5"><summary class="flex items-center justify-between gap-4 font-display text-2xl font-semibold">What are the sofas made of?<span class="plus text-3xl font-light text-brass" aria-hidden="true">+</span></summary><p class="mt-3 max-w-xl leading-7 text-walnut/80">Frames are treated mahogany, with pocketed spring seating and a sandwich forming option. Every sofa is made to order.</p></details>
+   <details class="faq border-t border-stone-300 py-5"><summary class="flex items-center justify-between gap-4 font-display text-2xl font-semibold">How do I get sizes and rates?<span class="plus text-3xl font-light text-brass" aria-hidden="true">+</span></summary><p class="mt-3 max-w-xl leading-7 text-walnut/80">Send an enquiry from any sofa page. Our team will call you with sizes, rates and delivery details.</p></details>
+   <details class="faq border-t border-stone-300 py-5"><summary class="flex items-center justify-between gap-4 font-display text-2xl font-semibold">Do you work with shops and dealers?<span class="plus text-3xl font-light text-brass" aria-hidden="true">+</span></summary><p class="mt-3 max-w-xl leading-7 text-walnut/80">Yes, shops and dealers are welcome. Send us an enquiry and our team will get in touch.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="mt-24 lg:mt-28 bg-stone-100">
+ <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-16 md:flex-row md:items-center md:justify-between">
+  <div class="max-w-xl"><h2 class="font-display text-4xl font-semibold sm:text-5xl">Not sure which sofa suits your space?</h2><p class="mt-3 text-walnut/80">Tell us what you need and our team will call you with sizes, rates and delivery details. Shops and dealers are welcome.</p></div>
+  <div class="flex flex-wrap gap-3"><a href="{% url 'contact' %}" class="rounded-full bg-walnut px-7 py-3 font-medium text-stone-50 hover:bg-olive">Send an enquiry</a>{% if whatsapp_url %}<a href="{{ whatsapp_url }}" class="rounded-full border border-walnut px-7 py-3 font-medium hover:bg-walnut hover:text-stone-50">Chat on WhatsApp</a>{% endif %}</div>
+ </div>
+</section>
+
+{% if site.address_lines %}
+<section class="bg-stone-50" data-reveal>
+ <div class="mx-auto grid max-w-6xl items-stretch gap-10 px-4 py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
+  <div class="flex flex-col justify-center lg:col-span-5">
+   <h2 class="font-display text-4xl font-semibold sm:text-5xl">Visit us</h2>
+   <div class="mt-6">{% for line in site.address_lines %}{% if forloop.first %}<p class="font-display text-3xl font-semibold">{{ line }}</p>{% else %}<p class="mt-1 text-walnut/80">{{ line }}</p>{% endif %}{% endfor %}</div>
+   {% if site.map_url %}<div><a href="{{ site.map_url }}" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 rounded-full bg-walnut px-7 py-3 font-medium text-stone-50 hover:bg-olive">Get directions<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>{% endif %}
+  </div>
+  {% if site.map_url %}<a href="{{ site.map_url }}" target="_blank" rel="noopener" class="group relative block min-h-[260px] overflow-hidden rounded-xl border border-stone-300 lg:col-span-7" aria-label="Open our location in Google Maps">
+   <svg class="absolute inset-0 h-full w-full" viewBox="0 0 700 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="700" height="360" fill="#e6e3da"/>
+    <rect x="440" y="40" width="170" height="100" rx="10" fill="#d8dec9"/>
+    <g fill="#eeece5"><rect x="40" y="40" width="150" height="90" rx="8"/><rect x="230" y="40" width="160" height="90" rx="8"/><rect x="40" y="170" width="150" height="150" rx="8"/><rect x="230" y="170" width="120" height="150" rx="8"/><rect x="390" y="190" width="220" height="110" rx="8"/></g>
+    <path d="M0 285C140 250 230 330 360 292S570 235 700 275" stroke="#cbd8d5" stroke-width="22" fill="none"/>
+    <g stroke="#faf9f6" stroke-width="16" fill="none" stroke-linecap="round"><path d="M0 150H700"/><path d="M210 0V360"/><path d="M370 0V360"/><path d="M0 330 700 60" stroke-width="11"/></g>
+   </svg>
+   <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full transition-transform duration-300 group-hover:-translate-y-[115%]"><svg class="h-14 w-14 text-walnut drop-shadow-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.8" fill="#e6e3da"/></svg></span>
+   <span class="absolute bottom-4 left-4 rounded-full bg-stone-50/95 px-4 py-2 text-sm font-medium shadow transition-colors group-hover:bg-walnut group-hover:text-stone-50">Open in Google Maps</span>
+  </a>{% endif %}
+ </div>
+</section>
+{% endif %}
+{% endblock %}

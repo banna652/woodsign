@@ -1,0 +1,5 @@
+{% extends "dashboard/base.html" %}{% block content %}
+<div class="flex items-center justify-between"><h1 class="text-2xl font-semibold">Materials</h1><a href="{% url 'd_material_new' %}" class="rounded-lg bg-olive px-4 py-2 text-sm text-white">Add material</a></div>
+<p class="mt-2 text-sm text-walnut/70">Every sofa is available in every active material.</p>
+<ul class="mt-6 divide-y divide-stone-200 rounded-lg border border-stone-300 bg-white">
+{% for m in materials %}<li class="flex items-center justify-between gap-4 px-4 py-3"><span>{{ m.name }} {% if not m.is_active %}<span class="ml-1 rounded bg-stone-200 px-2 text-xs">Hidden</span>{% endif %}</span><span class="flex gap-4 text-sm"><a class="underline" href="{% url 'd_material_edit' m.pk %}">Edit</a><a class="text-red-700 underline" href="{% url 'd_delete' 'material' m.pk %}">Delete</a></span></li>{% endfor %}</ul>{% endblock %}

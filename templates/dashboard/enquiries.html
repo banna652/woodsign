@@ -1,0 +1,50 @@
+{% extends "dashboard/base.html" %}{% block title %}Enquiries{% endblock %}{% block content %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+ <h1 class="text-2xl font-semibold">Enquiries</h1>
+ <a href="{% url 'd_enquiries_export' %}{% if qs %}?{{ qs }}{% endif %}" class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm hover:bg-stone-100">Download CSV</a>
+</div>
+
+<div class="mt-5 flex flex-wrap gap-2 text-sm">
+ <a href="?{{ base_qs }}" class="rounded-full border px-4 py-1.5 {% if not status %}border-walnut bg-walnut text-white{% else %}border-stone-300 bg-white{% endif %}">All ({{ all_count }})</a>
+ {% for v, l, n in counts %}<a data-chip="{{ v }}" href="?{% if base_qs %}{{ base_qs }}&{% endif %}status={{ v }}" class="rounded-full border px-4 py-1.5 {% if status == v %}border-walnut bg-walnut text-white{% else %}border-stone-300 bg-white{% endif %}">{{ l }} ({{ n }})</a>{% endfor %}
+</div>
+
+<form method="get" class="mt-4 flex flex-col gap-2 sm:flex-row">
+ {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+ <input type="search" name="q" value="{{ q }}" placeholder="Search name, shop, phone, city, sofa" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm sm:max-w-sm">
+ <select name="type" class="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"><option value="">All customer types</option>{% for v, l in types %}<option value="{{ v }}" {% if type == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+ <button class="rounded-lg bg-walnut px-4 py-2 text-sm text-white">Search</button>
+ {% if q or type or status %}<a href="{% url 'd_enquiries' %}" class="px-2 py-2 text-sm underline">Clear</a>{% endif %}
+</form>
+
+{% if page.object_list %}
+<div class="mt-5 hidden overflow-hidden rounded-lg border border-stone-300 bg-white md:block">
+ <table class="w-full text-left text-sm">
+  <thead class="bg-stone-100 text-xs uppercase tracking-wide text-walnut/70"><tr><th class="px-4 py-3">Received</th><th class="px-4 py-3">Customer</th><th class="px-4 py-3">Looking for</th><th class="px-4 py-3">Status</th><th class="px-4 py-3"></th></tr></thead>
+  <tbody class="divide-y divide-stone-200">
+  {% for e in page %}<tr data-enq="{{ e.pk }}" class="align-top {% if e.status == 'new' %}is-new{% endif %}">
+   <td class="whitespace-nowrap px-4 py-3 text-walnut/70">{{ e.created|date:"d M Y" }}<br><span class="text-xs">{{ e.created|date:"H:i" }}</span></td>
+   <td class="px-4 py-3"><a href="{% url 'd_enquiry' e.pk %}" class="font-semibold hover:underline">{{ e.name }}</a>
+    <p class="text-xs text-walnut/70">{% if e.business_name %}{{ e.business_name }} · {% endif %}<span class="rounded bg-stone-200 px-1.5 py-0.5">{{ e.get_customer_type_display }}</span>{% if e.city %} · {{ e.city }}{% endif %}</p>
+    <p class="mt-1"><a href="tel:{{ e.phone }}" class="underline">{{ e.phone }}</a> · <a href="https://wa.me/{{ e.wa_number }}" target="_blank" rel="noopener" class="text-olive underline">WhatsApp</a></p></td>
+   <td class="px-4 py-3"><p>{{ e.sofa|default:"Not sure yet" }}{% if e.material %} · {{ e.material }}{% endif %}{% if e.quantity %} · <b>{{ e.quantity }} pcs</b>{% endif %}</p>{% if e.message %}<p class="mt-1 max-w-xs text-xs text-walnut/70">{{ e.message|truncatechars:90 }}</p>{% endif %}</td>
+   <td class="px-4 py-3">{% include "dashboard/_status.html" %}</td>
+   <td class="whitespace-nowrap px-4 py-3 text-right"><a href="{% url 'd_enquiry' e.pk %}" class="underline">View</a></td>
+  </tr>{% endfor %}
+  </tbody>
+ </table>
+</div>
+
+<div class="mt-5 space-y-3 md:hidden">
+ {% for e in page %}<div data-card="{{ e.pk }}" class="rounded-lg border border-stone-300 p-4 bg-white text-sm {% if e.status == 'new' %}is-new{% endif %}">
+  <div class="flex justify-between gap-3"><a href="{% url 'd_enquiry' e.pk %}" class="font-semibold">{{ e.name }}</a><span class="text-xs text-walnut/60">{{ e.created|date:"d M, H:i" }}</span></div>
+  <p class="text-xs text-walnut/70">{% if e.business_name %}{{ e.business_name }} · {% endif %}{{ e.get_customer_type_display }}{% if e.city %} · {{ e.city }}{% endif %}</p>
+  <p class="mt-2">{{ e.sofa|default:"Not sure yet" }}{% if e.material %} · {{ e.material }}{% endif %}{% if e.quantity %} · <b>{{ e.quantity }} pcs</b>{% endif %}</p>
+  <p class="mt-2"><a href="tel:{{ e.phone }}" class="underline">{{ e.phone }}</a> · <a href="https://wa.me/{{ e.wa_number }}" target="_blank" rel="noopener" class="text-olive underline">WhatsApp</a></p>
+  <div class="mt-3 flex items-center justify-between">{% include "dashboard/_status.html" %}<a href="{% url 'd_enquiry' e.pk %}" class="underline">View</a></div>
+ </div>{% endfor %}
+</div>
+
+{% include "dashboard/_pager.html" %}
+{% else %}<p class="mt-8 rounded-lg border border-stone-300 bg-white p-6 text-sm">No enquiries found.</p>{% endif %}
+{% endblock %}

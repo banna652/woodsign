@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}{% block content %}
+<h1 class="text-2xl font-semibold">{% if obj %}Edit banner{% else %}Add banner{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="mt-6 max-w-xl space-y-5">{% csrf_token %}
+ {% if obj %}<img src="{{ obj.image.url }}" alt="" class="h-40 w-full rounded-lg object-cover">{% endif %}
+ <div><label class="mb-1 block text-sm font-medium" for="id_image">Image</label>{{ form.image }}<p class="mt-1 text-xs text-walnut/60">{{ form.image.help_text }}</p>{% for e in form.image.errors %}<p class="text-xs text-red-700">{{ e }}</p>{% endfor %}</div>
+ <div><label class="mb-1 block text-sm font-medium" for="id_order">Order</label>{{ form.order }}<p class="mt-1 text-xs text-walnut/60">{{ form.order.help_text }}</p></div>
+ <div><label class="mb-1 block text-sm font-medium" for="id_is_active">Show on website</label>{{ form.is_active }}</div>
+ <div class="flex gap-3"><button class="rounded-lg bg-walnut px-5 py-2 text-white">Save banner</button><a href="{% url 'd_banners' %}" class="px-3 py-2 text-sm underline">Cancel</a></div>
+</form>{% endblock %}

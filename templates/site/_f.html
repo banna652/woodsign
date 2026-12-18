@@ -1,0 +1,6 @@
+<div class="fld{% if f.errors %} has-error{% endif %}">
+ <label for="{{ f.id_for_label }}" class="mb-1 block text-sm font-medium">{{ label }}{% if required %}<span class="text-red-700"> *</span>{% endif %}</label>
+ {{ f }}
+ {% if hint %}<p class="mt-1 text-xs text-walnut/60">{{ hint }}</p>{% endif %}
+ <p class="err mt-1 text-xs text-red-700" role="alert">{{ f.errors.0 }}</p>
+</div>

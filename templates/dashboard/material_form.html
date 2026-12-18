@@ -1,0 +1,4 @@
+{% extends "dashboard/base.html" %}{% block content %}
+<h1 class="text-2xl font-semibold">{% if obj %}Edit {{ obj.name }}{% else %}Add material{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="mt-6 max-w-xl space-y-4">{% csrf_token %}{% include "dashboard/_fields.html" %}
+<div class="flex gap-3"><button class="rounded-lg bg-walnut px-5 py-2 text-white">Save material</button><a href="{% url 'd_materials' %}" class="px-3 py-2 text-sm underline">Cancel</a></div></form>{% endblock %}

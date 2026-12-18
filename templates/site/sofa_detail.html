@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block title %}{{ sofa.name }} · Woodsign{% endblock %}
+{% block desc %}{{ sofa.name }} sofa, {{ sofa.dimensions }}. {{ sofa.structure }} frame.{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 pt-6 sm:pt-8">
+ <p class="text-sm text-walnut/70"><a href="{% url 'sofa_list' %}" class="underline underline-offset-4">All sofas</a> / {{ sofa.name }}</p>
+ <div class="mt-4" data-tilt><div class="photo"><img id="main-img" src="{{ sofa.image.url }}" alt="{{ sofa.name }}" class="aspect-[2/1] w-full bg-stone-200 object-cover">{% if sofa.show_name %}<span class="name-tag" aria-hidden="true">{{ sofa.name }}</span>{% endif %}</div></div>
+ {% if sofa.gallery.all %}<div class="mt-3 flex gap-2 overflow-x-auto p-1">
+  <button type="button" class="thumb is-on shrink-0" data-src="{{ sofa.image.url }}" aria-label="Show main photo"><img src="{{ sofa.image.url }}" alt="" class="aspect-[2/1] w-28 object-cover"></button>
+  {% for g in sofa.gallery.all %}<button type="button" class="thumb shrink-0" data-src="{{ g.image.url }}" aria-label="Show photo {{ forloop.counter|add:1 }}"><img src="{{ g.image.url }}" alt="{{ g.caption }}" class="aspect-[2/1] w-28 object-cover"></button>{% endfor %}</div>{% endif %}
+ <div class="mt-10 grid gap-10 lg:grid-cols-5 lg:gap-14">
+  <div class="lg:col-span-2">
+   <h1 class="font-display text-5xl font-semibold leading-none sm:text-6xl">{{ sofa.name }}</h1>
+   <p class="mt-3 font-display text-xl italic text-walnut/70">{{ sofa.get_category_display }}</p>
+   {% if sofa.description %}<p class="mt-5 leading-7 text-walnut/85">{{ sofa.description }}</p>{% endif %}
+   <dl class="mt-6 divide-y divide-stone-200 border-y border-stone-200 text-sm">
+    <div class="flex justify-between gap-4 py-3"><dt class="text-walnut/60">Size</dt><dd class="text-right">{{ sofa.dimensions }}</dd></div>
+    {% if sofa.height_cm %}<div class="flex justify-between gap-4 py-3"><dt class="text-walnut/60">Height</dt><dd>{{ sofa.height_cm }} cm</dd></div>{% endif %}
+    <div class="flex justify-between gap-4 py-3"><dt class="text-walnut/60">Structure</dt><dd class="text-right">{{ sofa.structure }}</dd></div>
+    <div class="flex justify-between gap-4 py-3"><dt class="text-walnut/60">Comfort</dt><dd class="text-right">{{ sofa.comfort }}</dd></div>
+   </dl>
+   {% if whatsapp_url %}<a href="{{ whatsapp_url }}?text=Hi%2C%20I%27m%20interested%20in%20the%20{{ sofa.name|urlencode }}%20sofa." class="mt-6 inline-block rounded-full border border-walnut px-6 py-2.5 text-sm font-medium hover:bg-walnut hover:text-stone-50">Ask about this sofa on WhatsApp</a>{% endif %}
+  </div>
+  <div class="lg:col-span-3">
+   <h2 class="font-display text-3xl font-semibold">Choose your material</h2>
+   <p class="mt-1 text-sm text-walnut/70">Your choice is added to the enquiry below.</p>
+   <div class="mt-4 flex flex-wrap gap-2" id="mat-pick">{% for m in materials %}<button type="button" data-id="{{ m.id }}" class="mat rounded-full border border-stone-300 px-5 py-2 text-sm">{{ m.name }}</button>{% endfor %}</div>
+   <div id="enquire" class="mt-8 scroll-mt-24 rounded-lg bg-stone-100 p-5 sm:p-6">
+    <h2 class="mb-4 font-display text-2xl font-semibold">Enquire about {{ sofa.name }}</h2>
+    {% include "site/_enquiry_form.html" with action="#enquire" %}
+   </div>
+  </div>
+ </div>
+ {% if related %}<h2 class="mt-20 font-display text-4xl font-semibold">More like this</h2>
+ <div class="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{% for s in related %}{% include "site/_card.html" %}{% endfor %}</div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+<a href="{{ s.get_absolute_url }}" class="sofa-card group block" data-name="{{ s.name|lower }}" data-tilt>
+ <div class="photo aspect-[2/1] overflow-hidden bg-stone-200"><img src="{{ s.image.url }}" alt="{{ s.name }} sofa" loading="lazy" class="h-full w-full object-cover">{% if s.show_name %}<span class="name-tag" aria-hidden="true">{{ s.name }}</span>{% endif %}</div>
+ <div class="mt-4 flex items-start justify-between gap-4 border-b border-stone-300 pb-4 transition-colors group-hover:border-walnut">
+  <div><h3 class="font-display text-3xl font-semibold leading-none">{{ s.name }}</h3><p class="mt-2 text-sm text-walnut/70">{{ s.dimensions }}</p></div>
+  <span class="mt-1 shrink-0 text-xs text-walnut/60">{{ s.get_category_display }}</span>
+ </div>
+</a>

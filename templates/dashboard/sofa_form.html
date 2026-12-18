@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}{% block content %}
+<h1 class="text-2xl font-semibold">{% if obj %}Edit {{ obj.name }}{% else %}Add sofa{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="mt-6 max-w-2xl space-y-4">{% csrf_token %}
+ {% include "dashboard/_fields.html" %}
+ <div><label class="mb-1 block text-sm font-medium">More photos (select many)</label><input type="file" name="gallery" accept="image/*" multiple data-crop="2:1" data-w="1600" data-h="800" class="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-stone-200 file:px-3 file:py-2"></div>
+ {% if obj and obj.gallery.all %}<div class="flex flex-wrap gap-3">{% for g in obj.gallery.all %}<div class="text-center"><img src="{{ g.image.url }}" alt="" class="aspect-[2/1] w-32 rounded object-cover"><a href="{% url 'd_delete' 'gallery' g.pk %}" class="text-xs text-red-700 underline">Remove</a></div>{% endfor %}</div>{% endif %}
+ <p class="text-sm text-walnut/70">All materials on the Materials page are offered automatically for every sofa.</p>
+ <div class="flex gap-3"><button class="rounded-lg bg-walnut px-5 py-2 text-white">Save sofa</button><a href="{% url 'd_sofas' %}" class="px-3 py-2 text-sm underline">Cancel</a></div>
+</form>{% endblock %}

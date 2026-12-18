@@ -1,0 +1,7 @@
+<input type="hidden" name="sofa" value="{{ form.sofa.value|default:'' }}">
+<input type="hidden" name="material" id="id_material" value="{{ form.material.value|default:'' }}">
+{% if form.errors %}<p class="rounded bg-red-100 px-3 py-2 text-sm text-red-800">Please check your name and phone number.</p>{% endif %}
+<input name="name" required placeholder="Your name" value="{{ form.name.value|default:'' }}" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 focus:border-olive focus:outline-none">
+<input name="phone" required type="tel" placeholder="Phone number" value="{{ form.phone.value|default:'' }}" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 focus:border-olive focus:outline-none">
+<input name="email" type="email" placeholder="Email (optional)" value="{{ form.email.value|default:'' }}" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 focus:border-olive focus:outline-none">
+<textarea name="message" rows="3" placeholder="Size, colour or any request" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 focus:border-olive focus:outline-none">{{ form.message.value|default:'' }}</textarea>

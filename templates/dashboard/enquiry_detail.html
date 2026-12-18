@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}{% block title %}Enquiry{% endblock %}{% block content %}
+<a href="{% url 'd_enquiries' %}" class="text-sm underline">All enquiries</a>
+<div class="mt-3 grid gap-6 lg:grid-cols-3">
+ <div class="rounded-lg border border-stone-300 bg-white p-5 lg:col-span-2">
+  <div class="flex flex-wrap items-start justify-between gap-3"><div><h1 class="text-2xl font-semibold">{{ e.name }}</h1>
+   <p class="text-sm text-walnut/70">{% if e.business_name %}{{ e.business_name }} · {% endif %}{{ e.get_customer_type_display }}{% if e.city %} · {{ e.city }}{% endif %}</p></div>
+   <p class="text-sm text-walnut/60">Received {{ e.created|date:"d M Y, H:i" }}</p></div>
+  <div class="mt-4 flex flex-wrap gap-2 text-sm">
+   <a href="tel:{{ e.phone }}" class="rounded-lg bg-walnut px-4 py-2 text-white">Call {{ e.phone }}</a>
+   <a href="https://wa.me/{{ e.wa_number }}" target="_blank" rel="noopener" class="rounded-lg bg-olive px-4 py-2 text-white">WhatsApp</a>
+   {% if e.email %}<a href="mailto:{{ e.email }}" class="rounded-lg border border-stone-300 px-4 py-2">Email</a>{% endif %}</div>
+  <dl class="mt-6 divide-y divide-stone-200 border-y border-stone-200 text-sm">
+   <div class="flex justify-between gap-4 py-3"><dt class="text-walnut/60">Sofa</dt><dd>{{ e.sofa|default:"Not sure yet" }}</dd></div>
+   <div class="flex justify-between gap-4 py-3"><dt class="text-walnut/60">Material</dt><dd>{{ e.material|default:"Not sure yet" }}</dd></div>
+   <div class="flex justify-between gap-4 py-3"><dt class="text-walnut/60">Quantity</dt><dd>{% if e.quantity %}{{ e.quantity }} pcs{% else %}Not given{% endif %}</dd></div>
+   {% if e.email %}<div class="flex justify-between gap-4 py-3"><dt class="text-walnut/60">Email</dt><dd>{{ e.email }}</dd></div>{% endif %}
+  </dl>
+  <h2 class="mt-6 text-sm font-semibold">Message</h2>
+  <p class="mt-1 whitespace-pre-line text-sm">{{ e.message|default:"No message." }}</p>
+ </div>
+ <form method="post" class="space-y-4 rounded-lg border border-stone-300 bg-white p-5">{% csrf_token %}
+  <div><label class="mb-1 block text-sm font-medium" for="st">Status</label>
+   <select id="st" name="status" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">{% for v, l in statuses %}<option value="{{ v }}" {% if e.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div><label class="mb-1 block text-sm font-medium" for="nt">Internal note</label>
+   <textarea id="nt" name="admin_note" rows="5" placeholder="Rate quoted, follow-up date, delivery details..." class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">{{ e.admin_note }}</textarea><p class="mt-1 text-xs text-walnut/60">Only you can see this.</p></div>
+  <button class="w-full rounded-lg bg-walnut py-2 text-white">Save</button>
+  <a href="{% url 'd_delete' 'enquiry' e.pk %}" class="block text-center text-sm text-red-700 underline">Delete enquiry</a>
+ </form>
+</div>{% endblock %}

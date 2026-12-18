@@ -1,0 +1,31 @@
+<form method="post" action="{{ action }}" class="enq space-y-4" novalidate>{% csrf_token %}
+ {% if form.non_field_errors %}<p class="rounded bg-red-50 px-3 py-2 text-sm text-red-800">{{ form.non_field_errors.0 }}</p>{% endif %}
+ <fieldset>
+  <legend class="mb-1 block text-sm font-medium">I am a</legend>
+  <div class="grid grid-cols-3 gap-2">{% for r in form.customer_type %}<label class="cursor-pointer">{{ r.tag }}<span class="block rounded-lg border border-stone-300 bg-white px-2 py-2.5 text-center text-sm leading-tight transition peer-checked:border-walnut peer-checked:bg-walnut peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-olive">{{ r.choice_label }}</span></label>{% endfor %}</div>
+ </fieldset>
+ <div class="grid gap-4 {% if wide %}sm:grid-cols-2{% endif %}">
+  {% include "site/_f.html" with f=form.name label="Your name" required=True %}
+  {% include "site/_f.html" with f=form.phone label="Phone / WhatsApp" required=True %}
+ </div>
+ <div id="biz-wrap" class="{% if form.customer_type.value != 'shop' and form.customer_type.value != 'business' %}hidden{% endif %}">
+  {% include "site/_f.html" with f=form.business_name label="Shop / company name" required=True %}
+ </div>
+ <div class="grid gap-4 {% if wide %}sm:grid-cols-2{% endif %}">
+  {% include "site/_f.html" with f=form.city label="City" %}
+  {% include "site/_f.html" with f=form.email label="Email" hint="Optional" %}
+ </div>
+ {% if show_selects %}<div class="grid gap-4 {% if wide %}sm:grid-cols-2{% endif %}">
+  {% include "site/_f.html" with f=form.sofa label="Sofa" %}
+  {% include "site/_f.html" with f=form.material label="Material" %}
+ </div>{% else %}
+ <input type="hidden" name="sofa" value="{{ form.sofa.value|default:'' }}">
+ <input type="hidden" name="material" id="id_material" value="{{ form.material.value|default:'' }}">
+ {% endif %}
+ {% include "site/_f.html" with f=form.quantity label=form.quantity.label hint="For shops and dealers: how many pieces or sets you need." %}
+ {% include "site/_f.html" with f=form.message label="Message" %}
+ <div style="position:absolute;left:-9999px" aria-hidden="true">{{ form.website }}</div>
+ <p class="enq-alert hidden rounded bg-red-50 px-3 py-2 text-sm text-red-800" role="alert"></p>
+ <button type="submit" class="w-full rounded-full bg-walnut py-3 font-medium text-stone-50 hover:bg-olive">Send enquiry</button>
+ <p class="text-center text-xs text-walnut/60">We use your details only to reply to this enquiry. Dealer and wholesale rates are shared on request.</p>
+</form>

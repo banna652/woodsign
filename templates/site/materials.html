@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Materials · Woodsign{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 pt-14">
+ <h1 class="font-display text-5xl font-semibold sm:text-6xl">Materials</h1>
+ <p class="mt-3 max-w-xl text-walnut/80">Every Woodsign sofa can be made in any material below.</p>
+ <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+  {% for m in materials %}<article>{% if m.image %}<img src="{{ m.image.url }}" alt="{{ m.name }}" loading="lazy" class="aspect-[4/3] w-full object-cover">{% else %}<div class="aspect-[4/3] bg-stone-200"></div>{% endif %}
+  <h2 class="mt-3 font-display text-3xl font-semibold">{{ m.name }}</h2><p class="text-walnut/80">{{ m.description }}</p></article>{% endfor %}
+ </div>
+ <div class="mt-16 border-t border-stone-300 pt-8"><p class="text-walnut/80">Not sure which suits you?</p><a href="{% url 'contact' %}" class="mt-3 inline-block rounded-full bg-walnut px-7 py-3 font-medium text-stone-50 hover:bg-olive">Ask our team</a></div>
+</section>
+{% endblock %}

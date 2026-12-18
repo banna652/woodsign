@@ -1,0 +1,6 @@
+.spin{display:inline-block;width:1em;height:1em;margin-right:.55em;vertical-align:-.14em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#navbar{position:fixed;top:0;left:0;z-index:200;height:3px;width:0;background:#a98a55;opacity:0;pointer-events:none}
+#navbar.run{opacity:1;width:82%;transition:width 9s cubic-bezier(.1,.7,.2,1)}
+button:disabled{cursor:progress;opacity:.8}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:1.6s}}

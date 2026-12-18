@@ -1,0 +1,3 @@
+<form method="post" class="st-form inline">{% csrf_token %}<input type="hidden" name="id" value="{{ e.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+ <select name="status" data-prev="{{ e.status }}" aria-label="Status" class="st-{{ e.status }} rounded-full border px-3 py-1 text-xs font-medium">
+ {% for v, l in statuses %}<option value="{{ v }}" {% if e.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form>

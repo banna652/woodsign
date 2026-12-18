@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin login · Woodsign</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script></head>
+<body class="flex min-h-screen items-center justify-center bg-[#2b1d15] p-4">
+<form method="post" class="w-full max-w-sm space-y-4 rounded-xl bg-[#f6f5f2] p-6">{% csrf_token %}
+ <h1 class="text-center text-xl font-semibold tracking-widest text-[#2b1d15]">WOODSIGN ADMIN</h1>
+ {% if form.errors %}<p class="rounded bg-red-100 px-3 py-2 text-sm text-red-800">Wrong username or password.</p>{% endif %}
+ <input name="username" required autofocus placeholder="Username" class="w-full rounded-lg border border-stone-300 px-3 py-2.5">
+ <input name="password" type="password" required placeholder="Password" class="w-full rounded-lg border border-stone-300 px-3 py-2.5">
+ <input type="hidden" name="next" value="{{ next }}">
+ <button class="w-full rounded-lg bg-[#2b1d15] py-2.5 text-white">Log in</button>
+ <a href="/" class="block text-center text-xs underline">Back to website</a>
+</form></body></html>
